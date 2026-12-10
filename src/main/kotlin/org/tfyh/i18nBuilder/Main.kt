@@ -1,0 +1,39 @@
+/**
+ * tools-for-your-hobby
+ * https://www.tfyh.org
+ * Copyright  2023-2027  Martin Glade
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
+ * in compliance with the License. You may obtain a copy of the License at
+ * https://www.apache.org/licenses/LICENSE-2.0
+ * Unless required by applicable law or agreed to in writing, software distributed under the License
+ * is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+ * or implied. See the License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package org.tfyh.i18nBuilder
+
+import java.io.File
+
+fun main(args: Array<String>) {
+    val i18nBuilder = I18nBuilder()
+    // get the default root. usually the jar should sit in the tfyh_common/i18n directory.
+    val usage = "Usage: I18nBuilder <codePath> <configPath> <lrfPath> [-ro]\n" +
+            "to update the code and configuration sources, and the i18n language resource files.\n" +
+            "Alternatively: put the parameters one per line in a file in the catalogue root and provide " +
+            "the file name as argument."
+    if (args.isEmpty())
+        println(usage)
+    else {
+        var params: Array<String>?
+        if (args.size == 1) {
+            params = File(I18nBuilder.CATALOGUE_ROOT + "/" + args[0]).readLines().toTypedArray()
+            if (params.size < 3)
+                println(usage)
+        } else
+            params = args
+        i18nBuilder.run(params[0], params[1], params[2],
+            (if (params.size > 3) (params[3] != "-ro") else true))
+    }
+}
